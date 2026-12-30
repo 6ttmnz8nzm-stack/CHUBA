@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CHUBA project information, Solana Mainnet mint address, token supply, authority disclosures and public records.">
+  <meta name="theme-color" content="#081e23">
+  <title>CHUBA | Official Project Information</title>
+  <link rel="icon" href="./chuba.png" type="image/png">
+  <style>
+    :root {
+      color-scheme:dark;
+      --bg:#081e23; --surface:#102e34; --ink:#fff8de;
+      --muted:#bed1c8; --mint:#8ce1c5; --orange:#ffb35c;
+      --border:#ffffff20;
+    }
+    * {box-sizing:border-box}
+    html {scroll-behavior:smooth}
+    body {margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--ink);background:radial-gradient(ellipse at 85% 2%,#2a594b 0,transparent 36%),var(--bg);
+      line-height:1.6}
+    a {color:var(--mint);text-decoration:none}
+    a:hover {text-decoration:underline}
+    a:focus-visible,button:focus-visible {outline:3px solid var(--orange);outline-offset:4px}
+    .wrap {width:min(1120px,calc(100% - 40px));margin:auto}
+    header {border-bottom:1px solid var(--border)}
+    nav {display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0}
+    .brand {display:flex;align-items:center;gap:10px;color:var(--ink);font-size:1.15rem;font-weight:900;letter-spacing:.08em}
+    .brand img {width:42px;height:42px;object-fit:cover;border-radius:50%}
+    .nav-links {display:flex;gap:22px;flex-wrap:wrap;font-size:.92rem}
+    .nav-links a {color:var(--muted);font-weight:650}
+    .hero {display:grid;grid-template-columns:1.18fr .82fr;align-items:center;gap:46px;padding:76px 0 64px}
+    .kicker {font-size:.82rem;text-transform:uppercase;letter-spacing:.16em;font-weight:750;color:var(--mint);margin:0 0 10px}
+    h1,h2,p {margin:0}
+    h1 {font-size:clamp(4rem,10vw,8rem);line-height:.91;font-weight:1000;letter-spacing:-.085em;color:var(--orange);
+      text-shadow:0 4px 0 #743b26,0 12px 32px #0004}
+    .lead {font-size:clamp(1.1rem,2.1vw,1.35rem);max-width:32rem;margin:24px 0;color:var(--muted)}
+    .actions {display:flex;gap:12px;flex-wrap:wrap}
+    .button {display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:750;
+      border-radius:12px;padding:11px 17px;border:1px solid var(--border);cursor:pointer;text-decoration:none}
+    .button.primary {background:var(--orange);color:#122525;border-color:var(--orange)}
+    .button.secondary {background:var(--surface);color:var(--ink)}
+    .button:hover {filter:brightness(1.09);text-decoration:none}
+    .art {display:grid;place-items:center;min-width:0;aspect-ratio:1;
+      background:radial-gradient(circle,#feb85d38 0,#2ecdb12a 45%,transparent 71%);position:relative}
+    .art img {width:min(92%,375px);height:auto;aspect-ratio:1;object-fit:contain;border-radius:50%;
+      filter:drop-shadow(0 24px 35px #00110e90)}
+    .address {border:1px solid #86e1bc44;border-radius:18px;background:#102d32;padding:22px 24px;display:grid;gap:10px}
+    .address-title {font-size:.78rem;color:var(--mint);letter-spacing:.11em;font-weight:800;text-transform:uppercase}
+    .address-row {display:flex;align-items:center;justify-content:space-between;gap:16px}
+    code {font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(.79rem,1.5vw,1rem);overflow-wrap:anywhere}
+    .copy-state {font-size:.86rem;color:var(--muted);min-height:1.3em}
+    section {padding:60px 0 0;scroll-margin-top:18px}
+    h2 {font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.15;letter-spacing:-.035em;margin-bottom:20px}
+    .stats {display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+    .card {background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px}
+    .card span {color:var(--muted);font-size:.88rem}
+    .card strong {display:block;font-size:clamp(1.35rem,2.8vw,2.05rem);color:var(--ink);line-height:1.2;letter-spacing:-.045em;margin-top:6px}
+    .details {display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+    .details h3 {margin:0 0 7px;font-size:1.1rem}
+    .details p {color:var(--muted);font-size:.96rem}
+    .risk {border-left:3px solid var(--orange);padding:18px 20px;margin-top:20px;border-radius:3px 14px 14px 3px;background:#ffb35c0c}
+    .risk strong {color:var(--orange)}
+    .links {display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .resource {display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--border);border-radius:14px;
+      padding:18px 20px;background:var(--surface);color:var(--ink);font-weight:700}
+    .resource small {display:block;color:var(--muted);font-weight:450;margin-top:2px}
+    .arrow {color:var(--mint);font-size:1.3rem}
+    .pool {margin-top:20px}
+    footer {margin-top:64px;border-top:1px solid var(--border);padding:24px 0 32px;color:var(--muted);font-size:.88rem}
+    .foot {display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    @media(max-width:720px) {
+      .wrap {width:min(100% - 28px,1120px)}
+      nav {flex-wrap:wrap;padding:13px 0}
+      .nav-links {gap:14px}
+      .hero {grid-template-columns:1fr;gap:12px;padding:42px 0 30px}
+      .art {grid-row:1;width:min(280px,88%);margin:0 auto}
+      .hero h1 {font-size:clamp(3.6rem,19vw,7rem)}
+      .lead {margin:16px 0 22px}
+      .address {padding:18px}
+      .address-row {align-items:flex-start;flex-direction:column;gap:12px}
+      .stats {grid-template-columns:1fr}
+      .details,.links {grid-template-columns:1fr}
+      section {padding-top:42px}
+      .card {padding:19px}
+    }
+    @media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#top"><img src="./chuba.png" alt="" width="42" height="42">CHUBA</a>
+      <div class="nav-links">
+        <a href="#token">Token</a>
+        <a href="#transparency">Transparency</a>
+        <a href="#resources">Resources</a>
+      </div>
+    </nav>
+  </header>
+  <main id="top" class="wrap">
+    <div class="hero">
+      <div>
+        <p class="kicker">Solana Mainnet</p>
+        <h1>CHUBA.</h1>
+        <p class="lead">A tropical-themed meme token. Explore the public project information, official mint address and on-chain records.</p>
+        <div class="actions">
+          <a class="button primary" href="#token">Token information</a>
+          <a class="button secondary" href="https://x.com/CHUBAonSOL" target="_blank" rel="noopener noreferrer">X · @CHUBAonSOL ↗</a>
+        </div>
+      </div>
+      <div class="art"><img src="./chuba.png" alt="Official CHUBA token artwork" width="375" height="375"></div>
+    </div>
+    <div class="address" id="token">
+      <div class="address-title">Official mint address</div>
+      <div class="address-row">
+        <code id="mint">4niSZCmib8UwMtVs8u2bfMh8CePGLRDBZdGVPvTdjQxm</code>
+        <button type="button" class="button primary" id="copy">Copy address</button>
+      </div>
+      <div aria-live="polite" class="copy-state" id="copy-status">Verify the full address before interacting with any token.</div>
+    </div>
+    <section aria-labelledby="tokenomics-heading">
+      <h2 id="tokenomics-heading">Token details</h2>
+      <div class="stats">
+        <div class="card"><span>Initial token supply</span><strong>1 billion</strong></div>
+        <div class="card"><span>Initial SOL liquidity</span><strong>0.25 SOL</strong></div>
+        <div class="card"><span>Network / token standard</span><strong>Solana / SPL</strong></div>
+      </div>
+      <div class="details">
+        <div class="card"><h3>Launch</h3><p>December 30, 2026 · 9 token decimals · PumpSwap CHUBA/SOL pool. All of the initial 1 billion CHUBA were allocated to the initial pool.</p></div>
+        <div class="card"><h3>Current data</h3><p>Initial supply and liquidity are historical launch figures, not current balances or a guaranteed maximum supply. See the public records below for current information.</p></div>
+      </div>
+    </section>
+    <section id="transparency">
+      <h2>Transparency</h2>
+      <div class="details">
+        <div class="card"><h3>Mint authority · Retained</h3><p>Additional CHUBA may be issued in the future. Existing holders may experience dilution.</p></div>
+        <div class="card"><h3>Freeze authority · Disabled</h3><p>The creator cannot use a freeze authority to freeze CHUBA token accounts.</p></div>
+        <div class="card"><h3>Metadata authority · Retained</h3><p>The token's metadata remains editable by its update authority.</p></div>
+        <div class="card"><h3>Liquidity · Unlocked at launch</h3><p>The creator received and holds the liquidity provider tokens, which were not locked at launch. Liquidity may be removed.</p></div>
+      </div>
+      <div class="risk"><strong>Risk disclosure.</strong> CHUBA is a speculative meme token. Liquidity and value may change rapidly, and holders can lose their entire investment. No returns or third-party endorsement are promised. This website is informational; it does not collect funds, connect wallets or execute trades.</div>
+    </section>
+    <section id="resources">
+      <h2>Public records &amp; resources</h2>
+      <div class="links">
+        <a class="resource" href="https://explorer.solana.com/address/4niSZCmib8UwMtVs8u2bfMh8CePGLRDBZdGVPvTdjQxm" target="_blank" rel="noopener noreferrer"><span>Solana Explorer<small>Token mint and account details</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="resource" href="https://dexscreener.com/solana/7i6ni2pWTuM8v6kXWQvVbPdGF9Ksm7J2Y4QWJ1AB2bX4" target="_blank" rel="noopener noreferrer"><span>DEX Screener<small>Market data and chart; indexing may lag</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="resource" href="https://explorer.solana.com/tx/4oYyxmkJ86LRL7Gx5nU9gYaXBFCmbopL6BMQeNCbCdxvtMtjyZwMQK82sNey2cZs6A2BgD3UrjAkJeqtbfC5FCMX" target="_blank" rel="noopener noreferrer"><span>Launch transaction<small>Original token and pool creation</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="resource" href="https://github.com/6ttmnz8nzm-stack/CHUBA" target="_blank" rel="noopener noreferrer"><span>GitHub<small>Metadata, artwork and project documentation</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="resource" href="https://x.com/CHUBAonSOL" target="_blank" rel="noopener noreferrer"><span>Official X account<small>@CHUBAonSOL</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="resource" href="https://verified.jup.ag/tokens/browse?verificationSearch=4niSZCmib8UwMtVs8u2bfMh8CePGLRDBZdGVPvTdjQxm" target="_blank" rel="noopener noreferrer"><span>Jupiter verification<small>Review status; approval is not guaranteed</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+      <div class="address pool">
+        <div class="address-title">PumpSwap pool address</div>
+        <code>7i6ni2pWTuM8v6kXWQvVbPdGF9Ksm7J2Y4QWJ1AB2bX4</code>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><span>CHUBA · Solana Mainnet project information</span><a href="#top">Back to top ↑</a></div></footer>
+  <script>
+    const copyButton = document.getElementById('copy');
+    const mint = document.getElementById('mint');
+    const copyStatus = document.getElementById('copy-status');
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(mint.textContent.trim());
+        copyStatus.textContent = 'Mint address copied.';
+      } catch (error) {
+        const selection = window.getSelection();
+        if (selection) {
+          const range = document.createRange();
+          range.selectNodeContents(mint);
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+        copyStatus.textContent = 'Select and copy the mint address manually.';
+      }
+    });
+  </script>
+</body>
+</html>
