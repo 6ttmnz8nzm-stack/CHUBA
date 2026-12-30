@@ -1,0 +1,15 @@
+{
+  "name": "CHUBA",
+  "symbol": "CHUBA",
+  "description": "Chewbacca went to Cuba for a seven-day all-inclusive. It’s been 14 years. He’s grown a moustache over his moustache, turned the Millennium Falcon into an Airbnb and legally changed his name to $CHUBA. 🇨🇺\n\nHe only knows one word in Spanish…\n\nGRRRRRRRRACIAS! 🌴🚀\n\nSolana Devnet test token. No monetary value.",
+  "image": "https://raw.githubusercontent.com/6ttmnz8nzm-stack/CHUBA/main/chuba.png",
+  "properties": {
+    "files": [
+      {
+        "uri": "https://raw.githubusercontent.com/6ttmnz8nzm-stack/CHUBA/main/chuba.png",
+        "type": "image/png"
+      }
+    ],
+    "category": "image"
+  }
+}
